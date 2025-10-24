@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <title>Neymar Jr</title>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.3/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-icons/1.11.3/font/bootstrap-icons.min.css">
+
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&display=swap');
+    @import url('https://fonts.googleapis.com/css2?family=Lemon&display=swap');
+
+    :root {
+      --verde-selecao: #009739;
+      --amarelo-selecao: #FFDF00;
+      --azul-selecao: #0033A0;
+      --dourado: #FFD700;
+
+      --alto-contraste-fundo: #000000;
+      --alto-contraste-texto: #ffffff;
+      --alto-contraste-link: #ffd700;
+    }
+
+    body {
+      font-size: 1rem;
+      font-family: 'Montserrat', sans-serif;
+      background-color: #f7f7f7;
+      color: #222;
+    }
+
+    header {
+      background-color: var(--verde-selecao);
+    }
+
+    header img {
+      max-height: 70px;
+    }
+
+    .nav-link {
+      color: var(--amarelo-selecao);
+      font-weight: 600;
+    }
+
+    .nav-link:hover {
+      color: var(--dourado);
+    }
+
+    section {
+      padding-bottom: 5rem;
+    }
+
+    .inicio-fundo {
+      background-image: url('https://assets.goal.com/images/v3/bltc2dd6db823261aec/GOAL%20-%20Blank%20WEB%20-%20Facebook%20-%202025-02-20T083103.432.png?auto=webp&format=pjpg&width=3840&quality=60');
+      background-size: cover;
+      background-position: center;
+      border-radius: 30px;
+      width: 100%;
+      height: 600px;
+      padding: 40px;
+      display: flex;
+      align-items: center;
+      color: white;
+    }
+
+    .esquerda-conteudo {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+      max-width: 50%;
+    }
+
+    .botao-inicio {
+      background-color: var(--amarelo-selecao);
+      border-radius: 30px;
+      border: none;
+      width: 14em;
+      height: 3em;
+      color: #000;
+      font-weight: bold;
+    }
+
+    .display-4 {
+      text-shadow: -4px 4px var(--azul-selecao);
+    }
+
+    h2 {
+      font-family: 'Lemon', serif;
+      font-size: 2.5em;
+      color: var(--verde-selecao);
+    }
+
+    #sobre-neymar {
+      background: url('img/neymar-action.png') top right no-repeat;
+      background-size: 250px;
+      padding-top: 5rem;
+    }
+
+    #galeria {
+      background-color: #e9fbe3;
+    }
+
+    #galeria img {
+      border: 3px solid var(--verde-selecao);
+    }
+
+    #contato {
+      background-image: url('img/neymar-celebrando.jpg');
+      background-size: cover;
+      background-position: center;
+      padding: 4rem 0;
+    }
+
+    .formulario {
+      background-color: rgba(255, 255, 255, 0.9);
+      padding: 2rem;
+      border-radius: 10px;
+      box-shadow: 0 0 10px rgba(0, 0, 0, 0.3);
+      font-weight: bold;
+    }
+
+    .formulario button {
+      background-color: var(--azul-selecao);
+      border: none;
+      color: white;
+    }
+
+    .menu-acessibilidade {
+      position: fixed;
+      top: 2rem;
+      right: 20px;
+      z-index: 1000;
+    }
+
+    .rotacao-botao {
+      transform: rotate(-90deg);
+      transform-origin: right center;
+    }
+
+    .opcoes-acessibilidade {
+      margin-top: 10px;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .opcoes-acessibilidade button {
+      margin-bottom: 5px;
+    }
+
+    .apresenta-lista {
+      display: none;
+    }
+
+    /* Acessibilidade */
+    .alto-contraste {
+      background-color: var(--alto-contraste-fundo);
+      color: var(--alto-contraste-texto);
+    }
+
+    .alto-contraste header,
+    .alto-contraste footer,
+    .alto-contraste .formulario {
+      background-color: var(--alto-contraste-fundo);
+      color: var(--alto-contraste-texto);
+    }
+
+    .alto-contraste .nav-link {
+      color: var(--alto-contraste-link);
+    }
+
+    .alto-contraste .botao-inicio,
+    .alto-contraste .formulario button,
+    .alto-contraste .btn-primary {
+      background-color: var(--alto-contraste-link);
+      color: var(--alto-contraste-fundo);
+    }
+
+    footer {
+      background-color: var(--verde-selecao);
+      color: white;
+    }
+
+    footer i {
+      font-size: 1.5rem;
+      margin: 0 10px;
+      transition: color 0.3s ease, transform 0.3s ease;
+    }
+
+    footer i:hover {
+      color: var(--dourado);
+      transform: scale(1.2);
+    }
+
+    /* Efeito dourado no nome e Instagram */
+    .criador-nome,
+    .link-instagram {
+      color: var(--dourado);
+      transition: all 0.3s ease;
+      text-decoration: none;
+      font-weight: bold;
+    }
+
+    .criador-nome:hover,
+    .link-instagram:hover {
+      color: #fff;
+      text-shadow: 0 0 10px var(--dourado), 0 0 20px var(--dourado), 0 0 30px var(--dourado);
+      transform: scale(1.05);
+    }
+  </style>
+</head>
+
+<body>
+  <header class="p-5">
+    <nav class="container d-flex justify-content-between align-items-center">
+      <img src="https://conteudo.imguol.com.br/2012/11/26/logomarca-remete-o-numero-11-utilizado-pelo-craque-no-santos-e-na-selecao-brasileira-1353961569070_300x300.jpg" alt="Logo Neymar Jr">
+      <ul class="nav mt-5">
+        <li class="nav-item"><a class="nav-link" href="#inicio">Início</a></li>
+        <li class="nav-item"><a class="nav-link" href="#sobre-neymar">Sobre</a></li>
+        <li class="nav-item"><a class="nav-link" href="#galeria">Galeria</a></li>
+        <li class="nav-item"><a class="nav-link" href="#contato">Contato</a></li>
+      </ul>
+
+      <div id="acessibilidade" class="menu-acessibilidade">
+        <button id="botao-acessibilidade" class="btn btn-primary fw-bold rotacao-botao" aria-expanded="false">
+          acessibilidade
+        </button>
+        <div id="opcoes-acessibilidade" class="opcoes-acessibilidade apresenta-lista">
+          <button id="aumentar-fonte" class="btn btn-primary fw-bold">A+</button>
+          <button id="diminuir-fonte" class="btn btn-primary fw-bold">A-</button>
+          <button id="alterna-contraste" class="btn btn-primary fw-bold"><i class="bi bi-shadows"></i></button>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <main class="container my-5">
+    <section id="inicio" class="my-5">
+      <div class="inicio-fundo">
+        <div class="esquerda-conteudo">
+          <h1 class="display-4 fw-bold fst-italic">Bem-vindo ao universo de Neymar Jr</h1>
+          <p>Conheça a trajetória de um dos maiores jogadores da história do futebol brasileiro.</p>
+          <a href="#sobre-neymar" class="btn btn-primary btn-lg botao-inicio fw-semibold">Ver mais</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="sobre-neymar" tabindex="0" aria-label="Seção sobre Neymar Jr">
+      <div class="container d-flex align-items-center justify-content-center">
+        <div class="col-md-6">
+          <h2>Neymar Jr</h2>
+          <p>
+            Neymar da Silva Santos Júnior, nascido em 5 de fevereiro de 1992, é um dos jogadores mais talentosos e
+            criativos do futebol mundial. Desde sua estreia no Santos FC, encantou o mundo com dribles, gols e carisma.
+            Atuou pelo Barcelona, Paris Saint-Germain e Seleção Brasileira, tornando-se um dos maiores artilheiros da
+            história da equipe canarinho.
+          </p>
+          <p>
+            Fora dos gramados, Neymar também se destaca por seu estilo, projetos sociais e influência global.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section id="galeria" tabindex="0" aria-label="Galeria de Neymar">
+      <h2 class="text-center pt-5">Galeria</h2>
+      <div class="container p-3 mt-3">
+        <div class="row justify-content-md-center">
+          <div class="col-md-4">
+            <img src="https://conteudo.imguol.com.br/c/esporte/8d/2025/02/16/neymar-comemora-gol-marcado-pelo-santos-contra-o-agua-santa-no-paulistao-1739750461040_v2_1536x1920.jpg" class="img-fluid rounded-5" alt="Neymar comemorando um gol" width="200" height="150">
+          </div>
+          <div class="col-md-4">
+            <img src="https://s2-ge.glbimg.com/OM0IYagFPGtPXcLhgTZDiMamhno=/0x0:4000x5000/984x0/smart/filters:strip_icc()/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2023/v/i/nd1eWjSu2iiQKAbek6Yg/12a4827.jpg" class="img-fluid rounded-5" alt="Neymar com a camisa da seleção" width="200" height="150">
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="contato">
+      <div class="container p-5 d-flex justify-content-center">
+        <div class="col-md-8 col-lg-10 rounded-5 formulario">
+          <h2 class="mb-3">Entre em contato</h2>
+          <form>
+            <div class="form-group mb-3">
+              <label for="nome">Nome</label>
+              <input type="text" id="nome" class="form-control rounded-3 mt-1" placeholder="Digite seu nome completo">
+            </div>
+            <div class="form-group mb-3">
+              <label for="email">Email</label>
+              <input type="email" id="email" class="form-control rounded-3 mt-1" placeholder="Digite seu email">
+            </div>
+            <div class="form-group mb-3">
+              <label for="mensagem">Mensagem</label>
+              <textarea id="mensagem" class="form-control rounded-4 mt-2" rows="4"
+                placeholder="Escreva sua mensagem"></textarea>
+            </div>
+            <div class="d-grid gap-2">
+              <button type="submit" class="btn btn-primary btn-lg rounded-pill">Enviar mensagem</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- RODAPÉ COM EFEITO DOURADO -->
+  <footer class="text-center p-4 fst-italic">
+    <p class="mb-2">Siga o Neymar nas redes:</p>
+    <i class="bi bi-instagram fs-4 mx-2"></i>
+    <i class="bi bi-tiktok fs-4 mx-2"></i>
+    <i class="bi bi-twitter fs-4 mx-2"></i>
+
+    <hr class="my-3" style="border-color: rgba(255,255,255,0.4);">
+
+    <p class="mt-3 mb-0">
+      Desenvolvido por <strong class="criador-nome">⚡ Daniel Ribeiro Santos</strong> 💻<br>
+      <a href="https://www.instagram.com/_rribeiro07?igsh=MTR0c3FqdnF3cGd5eQ%3D%D&utm_source=qr"
+        target="_blank" rel="noopener noreferrer" class="link-instagram">
+        <i class="bi bi-instagram"></i> @_rribeiro07
+      </a>
+    </p>
+
+    <p class="mt-3" style="font-size:0.9rem; color:#d9f7e4;">
+      Site temático do Neymar Jr — Projeto educativo e sem fins comerciais.
+    </p>
+  </footer>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/scrollReveal.js/4.0.9/scrollreveal.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', function () {
+      const botao = document.getElementById('botao-acessibilidade');
+      const opcoes = document.getElementById('opcoes-acessibilidade');
+
+      botao.addEventListener('click', function () {
+        botao.classList.toggle('rotacao-botao');
+        opcoes.classList.toggle('apresenta-lista');
+      });
+
+      const aumentar = document.getElementById('aumentar-fonte');
+      const diminuir = document.getElementById('diminuir-fonte');
+      const contraste = document.getElementById('alterna-contraste');
+
+      let fonte = 1;
+      aumentar.addEventListener('click', () => {
+        fonte += 0.1;
+        document.body.style.fontSize = `${fonte}rem`;
+      });
+      diminuir.addEventListener('click', () => {
+        fonte -= 0.1;
+        document.body.style.fontSize = `${fonte}rem`;
+      });
+      contraste.addEventListener('click', () => {
+        document.body.classList.toggle('alto-contraste');
+      });
+    });
+
+    ScrollReveal().reveal('#inicio', { delay: 300 });
+    ScrollReveal().reveal('#sobre-neymar', { delay: 400 });
+    ScrollReveal().reveal('#galeria', { delay: 500 });
+    ScrollReveal().reveal('#contato', { delay: 600 });
+  </script>
+</body>
+
+</html>
